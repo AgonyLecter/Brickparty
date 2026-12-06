@@ -1,0 +1,60 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Font per giocare offline
+        run: |
+          mkdir -p www/fonts
+          curl -fsSL -o www/fonts/PressStart2P-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/pressstart2p/PressStart2P-Regular.ttf || rm -f www/fonts/PressStart2P-Regular.ttf
+          curl -fsSL -o www/fonts/VT323-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/vt323/VT323-Regular.ttf || rm -f www/fonts/VT323-Regular.ttf
+          curl -fsSL -o www/fonts/SpecialElite-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/apache/specialelite/SpecialElite-Regular.ttf || rm -f www/fonts/SpecialElite-Regular.ttf
+          ls -la www/fonts
+
+      - name: Compila APK
+        working-directory: android
+        run: gradle assembleRelease -PversionCode=${{ github.run_number }} --no-daemon --stacktrace
+
+      - name: Prepara file
+        run: cp android/app/build/outputs/apk/release/app-release.apk BrickParty.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BrickParty-apk
+          path: BrickParty.apk
+
+      - name: Pubblica release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: BRICK PARTY v1.0.${{ github.run_number }}
+          make_latest: true
+          files: BrickParty.apk
+          body: |
+            Scarica **BrickParty.apk** qui sotto e aprilo sul telefono per installarlo.
+            Se Android lo chiede, consenti l'installazione da questa fonte.
+            Le versioni nuove si installano sopra la vecchia senza perdere i progressi.
+
+            Creato da AgonyApp

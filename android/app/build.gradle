@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+def vc = (project.findProperty('versionCode') ?: '1').toString().toInteger()
+
+android {
+    namespace 'com.agonyapp.brickparty'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.agonyapp.brickparty'
+        minSdk 26
+        targetSdk 34
+        versionCode vc
+        versionName "1.0." + vc
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('brickparty.keystore')
+            storePassword 'agonyapp'
+            keyAlias 'brickparty'
+            keyPassword 'agonyapp'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
+
+    sourceSets {
+        main {
+            // il gioco vive in /www alla radice del repo
+            assets.srcDirs = ['../../www']
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BRICK PARTY</string>
+    <string name="sc_service_short">Modalità servizio</string>
+    <string name="sc_service_long">Modalità servizio del cabinato</string>
+    <string name="sc_marco_short">Non premere</string>
+    <string name="sc_marco_long">Non premere. Davvero.</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="servizio" android:enabled="true" android:icon="@drawable/ic_sc_service"
+        android:shortcutShortLabel="@string/sc_service_short" android:shortcutLongLabel="@string/sc_service_long">
+        <intent android:action="android.intent.action.VIEW"
+            android:targetPackage="com.agonyapp.brickparty"
+            android:targetClass="com.agonyapp.brickparty.MainActivity">
+            <extra android:name="open" android:value="servizio" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="nonpremere" android:enabled="true" android:icon="@drawable/ic_sc_marco"
+        android:shortcutShortLabel="@string/sc_marco_short" android:shortcutLongLabel="@string/sc_marco_long">
+        <intent android:action="android.intent.action.VIEW"
+            android:targetPackage="com.agonyapp.brickparty"
+            android:targetClass="com.agonyapp.brickparty.MainActivity">
+            <extra android:name="open" android:value="nonpremere" />
+        </intent>
+    </shortcut>
+</shortcuts>
