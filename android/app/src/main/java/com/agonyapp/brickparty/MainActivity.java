@@ -74,6 +74,7 @@ public class MainActivity extends Activity {
 
         web = new WebView(this);
         web.setBackgroundColor(Color.BLACK);
+        web.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         setContentView(web);
 
         WebSettings s = web.getSettings();
