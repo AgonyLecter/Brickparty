@@ -18,7 +18,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
-import android.speech.tts.TextToSpeech;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -32,7 +31,6 @@ import android.widget.Toast;
 
 import org.json.JSONArray;
 
-import java.util.Locale;
 import java.util.Random;
 
 public class MainActivity extends Activity {
@@ -41,8 +39,6 @@ public class MainActivity extends Activity {
     private static final String START = "file:///android_asset/index.html";
 
     private WebView web;
-    private TextToSpeech tts;
-    private boolean ttsOk = false;
     private volatile boolean inRun = false;
     private long backT = 0;
     private int notifId = 100;
@@ -92,13 +88,6 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
 
         web.loadUrl(START + hashFor(getIntent()));
-
-        tts = new TextToSpeech(this, status -> {
-            if (status == TextToSpeech.SUCCESS) {
-                int r = tts.setLanguage(Locale.ITALIAN);
-                ttsOk = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED;
-            }
-        });
 
         createChannel();
         if (Build.VERSION.SDK_INT >= 33
@@ -166,7 +155,6 @@ public class MainActivity extends Activity {
     protected void onPause() {
         if (web != null) web.evaluateJavascript("window.__pause&&window.__pause()", null);
         if (inRun) handler.postDelayed(leaveNotif, 40000);
-        if (tts != null) tts.stop();
         super.onPause();
         if (web != null) web.onPause();
     }
@@ -182,7 +170,6 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         handler.removeCallbacks(leaveNotif);
-        if (tts != null) tts.shutdown();
         if (web != null) web.destroy();
         super.onDestroy();
     }
@@ -218,10 +205,7 @@ public class MainActivity extends Activity {
     private class Bridge {
         @JavascriptInterface
         public void say(String text, float pitch, float rate) {
-            if (!ttsOk || tts == null) return;
-            tts.setPitch(Math.max(0.1f, pitch * 1.3f));
-            tts.setSpeechRate(Math.max(0.3f, rate));
-            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "bp");
+            // voce rimossa
         }
 
         @JavascriptInterface
